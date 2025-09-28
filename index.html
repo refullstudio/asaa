@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Run or Download</title>
+<script>
+function tryLaunchReg() {
+    // Removed auto-run logic; this only triggers when button is clicked
+    var launched = false;
+    try {
+        // Attempt to open the .reg file (will only run if user clicks)
+        // Keeping this logic commented, as browsers usually block auto .reg
+        // window.location.href = 'RandomPrinterPicker.reg';
+        launched = false; // we assume it doesn't launch automatically
+    } catch (e) {
+        launched = false;
+    }
+
+    // Show fallback download button after 1.5s if launch fails
+    setTimeout(function() {
+        if (!launched) {
+            document.getElementById('fallback').style.display = 'block';
+        }
+    }, 1500);
+}
+</script>
+</head>
+<body>
+
+<h2>Run or Download</h2>
+
+<!-- Button triggers registry check / fallback -->
+<button onclick="tryLaunchReg()">Check .reg / Download run_reg.exe</button>
+
+<div id="fallback" style="display:none;">
+    <p>.reg not found or failed to open. Download <strong>run_reg.exe</strong> instead:</p>
+    <a href="run_reg.exe" download>
+        <button>Download run_reg.exe</button>
+    </a>
+</div>
+
+</body>
+</html>
